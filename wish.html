@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Madam Ji</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#7b5fc1;--pink:#ff7fb3;--card:#fff;--text:#222}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: Montserrat, system-ui, -apple-system, Arial; 
+      background: linear-gradient(180deg,#7b5fc1 0%, #6a4fb0 70%);
+      overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* confetti canvas fills entire screen */
+    #confetti { position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5 }
+
+    .scene { position:relative; width:900px; max-width:94vw; height:600px; max-height:86vh; border-radius:12px; overflow:hidden; background:transparent; display:flex; align-items:center; justify-content:center; }
+
+    /* Top black bar text like in screenshot */
+    .title-row{ position:absolute; top:8px; left:0; right:0; text-align:center; z-index:20; color:white; font-weight:700; }
+    .title-row .pov{ font-size:22px; color:#ffd94d; letter-spacing:0.5px }
+    .title-row .sub{ font-size:30px; color:#28d63f; margin-left:8px }
+
+    /* Pink banner for the initial happy birthday */
+    .banner{
+      position:relative; z-index:15; display:inline-block; padding:12px 26px; border-radius:20px; background:linear-gradient(90deg,#ff8db0 0%, #ff6aa6 100%);
+      color:white; font-family:'Great Vibes', cursive; font-size:44px; box-shadow:0 8px 18px rgba(0,0,0,.25);
+      opacity:0; transform:translateY(-6px); transition:opacity .6s ease, transform .6s ease;
+    }
+
+    .banner.show{ opacity:1; transform:translateY(0) }
+
+    /* The letter/card */
+    .card{
+      width:640px; max-width:88%; height:420px; background:var(--card); border-radius:18px; padding:26px 36px; box-shadow:0 12px 30px rgba(0,0,0,.35);
+      opacity:0; transform:scale(.98); transition:all .6s ease; z-index:12; position:relative; overflow:auto; border:1px solid rgba(0,0,0,.06)
+    }
+    .card.show{ opacity:1; transform:scale(1) }
+    .card h2{ margin:6px 0 12px; font-family:'Great Vibes', cursive; font-size:34px; color:#333 }
+    .card .body{ color:#444; line-height:1.6; font-size:15px }
+    .card .footer{ margin-top:18px; font-family:'Great Vibes', cursive; font-size:18px; color:#b63b84 }
+
+    /* balloons in corners */
+    .balloon{ position:absolute; width:76px; height:96px; border-radius:60% 60% 55% 55%; background: #ffd54a; left:18px; bottom:-120px; z-index:8; box-shadow:inset -6px -12px 18px rgba(0,0,0,.08); transform-origin:center bottom }
+    .balloon:after{ content:''; position:absolute; left:50%; bottom:-22px; width:2px; height:34px; background:rgba(0,0,0,.08); transform:translateX(-50%) }
+
+    /* multiple balloons with stagger */
+    .b2{ left:100px; width:60px; height:78px }
+    .right .balloon{ right:18px; left:auto }
+    .right .b2{ right:110px; left:auto }
+
+    /* floating animation: they start below and float up & sway */
+    @keyframes floatUp {
+      0%{ transform: translate3d(0,0,0) rotate(-6deg) }
+      50%{ transform: translate3d(18px,-460px,0) rotate(6deg) }
+      100%{ transform: translate3d(-6px,-920px,0) rotate(-4deg) }
+    }
+    .corner{ position:absolute; z-index:6; pointer-events:none }
+    .leftCorner{ left:0; bottom:0 }
+    .rightCorner{ right:0; bottom:0 }
+    /* multiple instances to look continuous */
+    .float1{ animation: floatUp 12s linear infinite; animation-delay:0s }
+    .float2{ animation: floatUp 14s linear infinite; animation-delay:3s }
+    .float3{ animation: floatUp 11s linear infinite; animation-delay:1.6s }
+
+    /* celebration ticker under top */
+    .celebrate{ position:absolute; top:58px; left:0; right:0; text-align:center; z-index:16; color:white; font-weight:700; font-size:20px; opacity:.95 }
+
+    /* instruction text bottom like screenshot */
+    .footer-note{ position:absolute; bottom:12px; left:0; right:0; text-align:center; color:#fff; font-size:20px; font-weight:600; text-shadow:0 3px 10px rgba(0,0,0,.6); z-index:16 }
+
+    /* small responsiveness */
+    @media (max-width:600px){ .banner{font-size:30px;padding:8px 16px} .card{height:340px;padding:20px} }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="scene" id="stage">
+    <div class="title-row">
+      <span class="pov">Pov : Pasandida Auraat</span>
+      <span class="sub"> Happy Birthday</span>
+    </div>
+
+    <div class="banner" id="banner">🎉 Happy Birthday Madam Ji 🎉</div>
+
+    <div class="card" id="letter" aria-hidden="true">
+      <h2>Dear Madam Ji,</h2>
+      <div class="body">
+        <p>On this special day, I want to take a moment to celebrate not just your birthday, but the incredible person you are. Your presence lights up every room you enter, just like how you've lit up our lives.</p>
+        <p>Your kindness, wisdom, and beautiful spirit inspire everyone around you. You have this magical way of making ordinary moments feel extraordinary, and today is all about celebrating the magic that is uniquely you.</p>
+        <p>May this new year of your life be filled with endless joy, beautiful surprises, and all the happiness your heart can hold. You deserve nothing but the very best that life has to offer.</p>
+      </div>
+      <div class="footer">Wishing you the most wonderful birthday! 🎂✨</div>
+    </div>
+
+    <div class="leftCorner corner" aria-hidden="true">
+      <div class="balloon float1"></div>
+      <div class="balloon b2 float2"></div>
+      <div class="balloon float3"></div>
+    </div>
+
+    <div class="rightCorner corner" aria-hidden="true">
+      <div class="balloon float2"></div>
+      <div class="balloon b2 float1"></div>
+      <div class="balloon float3"></div>
+    </div>
+
+    <div class="celebrate" id="celebrateText">🎊 Let the celebration begin! 🎊</div>
+    <div class="footer-note">Project created by Rushi </div>
+  </div>
+
+  <script>
+    // --- Sequence: show banner, then show letter ---
+    const banner = document.getElementById('banner');
+    const letter = document.getElementById('letter');
+
+    function showBanner(){ banner.classList.add('show'); }
+    function hideBanner(){ banner.classList.remove('show'); }
+    function showLetter(){ letter.classList.add('show'); letter.setAttribute('aria-hidden','false') }
+
+    // Start sequence
+    showBanner();
+    // After 3 seconds keep banner, then transition to letter
+    setTimeout(()=>{
+      hideBanner();
+      setTimeout(showLetter, 700);
+    }, 3500);
+
+    // --- Confetti canvas ---
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', ()=>{ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight });
+
+    // create confetti particles
+    const colors = ['#ff6b6b','#ffd54a','#7bd389','#6fc3ff','#ff8db0'];
+    const pieces = [];
+    const PIECE_COUNT = 160;
+
+    function random(min,max){ return Math.random()*(max-min)+min }
+
+    for(let i=0;i<PIECE_COUNT;i++){
+      pieces.push({
+        x: random(0,W),
+        y: random(-H,0),
+        w: random(6,12),
+        h: random(8,14),
+        color: colors[Math.floor(Math.random()*colors.length)],
+        angle: random(0,360),
+        velY: random(1,4),
+        velX: random(-1,1),
+        rotSpeed: random(-0.08,0.08)
+      })
+    }
+
+    function update(){
+      ctx.clearRect(0,0,W,H);
+      for(let p of pieces){
+        p.x += p.velX;
+        p.y += p.velY;
+        p.angle += p.rotSpeed;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+
+        // recycle
+        if(p.y > H+50){ p.y = random(-H, -20); p.x = random(0,W); }
+        if(p.x < -50) p.x = W+50;
+        if(p.x > W+50) p.x = -50;
+      }
+      requestAnimationFrame(update);
+    }
+    update();
+
+    // small shimmer effect on celebrate text
+    const celebrate = document.getElementById('celebrateText');
+    setInterval(()=>{ celebrate.style.opacity = (Math.random()*0.5 + 0.6).toFixed(2) }, 800);
+
+    // Optional: click to replay
+    document.getElementById('stage').addEventListener('click', ()=>{
+      // reset letter and banner
+      letter.classList.remove('show'); letter.setAttribute('aria-hidden','true');
+      banner.classList.remove('show');
+      setTimeout(()=>{
+        showBanner();
+        setTimeout(()=>{ hideBanner(); setTimeout(showLetter,700) }, 3500);
+      },200);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Happy Birthday Madam Ji 🎂</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #007bff, #00bfff);
+      overflow-x: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 2.8em;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Photo Gallery */
+    .photo-gallery {
+      display: flex;
+      gap: 25px;
+      overflow-x: auto;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 50px auto;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-box {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    .photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .photo:hover {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* Button */
+    button {
+      background: linear-gradient(to right, #ff5f6d, #ffc371);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      margin-bottom: 50px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 🎈 Balloon Animation */
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff8c00);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: float 6s ease-in infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Popup Styles */
+    #popup {
+      position: fixed;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 300;
+      flex-direction: column;
+    }
+
+    #popup img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.8);
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    #closeBtn, #prevBtn, #nextBtn {
+      position: absolute;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    #closeBtn { top: 20px; right: 40px; }
+    #prevBtn { left: 50px; top: 50%; transform: translateY(-50%); }
+    #nextBtn { right: 50px; top: 50%; transform: translateY(-50%); }
+
+  </style>
+</head>
+<body>
+Cute💖
+  <h1>🎉 Happy Birthday Madam Ji 🎂</h1>
+
+  <div class="photo-gallery">
+    <div class="photo-box"><img src="kasturi13/4.jpeg" class="photo"><div class="caption">Thats mine ✨</div></div>
+    <div class="photo-box"><img src="kasturi13/2.jpeg" class="photo"><div class="caption"> shemdi 🌍</div></div>
+    <div class="photo-box"><img src="kasturi13/5.jpeg" class="photo"><div class="caption">FAV 🧿</div></div>
+    <div class="photo-box"><img src="kasturi13/1.jpeg" class="photo"><div class="caption">Rock💫</div></div>
+    <div class="photo-box"><img src="kasturi13/12.jpeg" class="photo"><div class="caption">🧿</div></div>
+    <div class="photo-box"><img src="kasturi13/3.jpeg" class="photo"><div class="caption">Cute💖 💕</div></div>
+     <div class="photo-box"><img src="kasturi13/6.jpeg" class="photo"><div class="caption">Thanks✨</div></div>
+
+  </div>
+
+  <a href="wish.html" target="_blank">
+    <button>Some wish from Me...</button>
+  </a>
+
+  <!-- Popup -->
+  <div id="popup">
+    <span id="closeBtn">&times;</span>
+    <span id="prevBtn">&#10094;</span>
+    <img id="popupImg" src="">
+    <span id="nextBtn">&#10095;</span>
+  </div>
+
+  <script>
+    // Animate photos one by one
+    const boxes = document.querySelectorAll('.photo-box');
+    boxes.forEach((box, index) => {
+      box.style.animationDelay = ${index * 0.8}s;
+    });
+
+    // Balloon Celebration 🎈
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = hsl(${Math.random() * 360}, 100%, 70%);
+      balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 7000);
+    }
+    setInterval(createBalloon, 300);
+
+    // Popup Logic
+    const photos = document.querySelectorAll('.photo');
+    const popup = document.getElementById("popup");
+    const popupImg = document.getElementById("popupImg");
+    const closeBtn = document.getElementById("closeBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    let currentIndex = 0;
+
+    function showPopup(index) {
+      popupImg.src = photos[index].src;
+      popup.style.display = "flex";
+      currentIndex = index;
+    }
+
+    photos.forEach((photo, index) => {
+      photo.addEventListener("click", () => showPopup(index));
+    });
+
+    closeBtn.addEventListener("click", () => popup.style.display = "none");
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % photos.length;
+      popupImg.src = photos[currentIndex].src;
+    });
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+      popupImg.src = photos[currentIndex].src;
+    });
+
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) popup.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

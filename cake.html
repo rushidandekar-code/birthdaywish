@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Kasturi</title>
+
+  <!-- 💅 STYLE (Design) -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@500&display=swap');
+
+    body {
+      background: url('12.jpeg') no-repeat center center/cover;
+      overflow: hidden;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* 🎀 Title */
+    .birthday-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 60px;
+      color: #ff0099;
+      text-shadow: 0 0 20px #ff66ff, 0 0 40px #ff33cc;
+      margin-top: 20px;
+      animation: glowPulse 2s infinite alternate;
+      position: relative;
+      top: -20px;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 10px #ff33cc, 0 0 20px #ff66ff; }
+      to { text-shadow: 0 0 30px #ff33ff, 0 0 50px #ff66ff; }
+    }
+
+    /* 🎂 Cake Placeholder */
+    .cake {
+      width: 200px;
+      height: 150px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, #b30059, #660033);
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,0,150,0.6);
+      position: relative;
+    }
+
+    /* 🕯️ Candle Button */
+    .candle-btn {
+      margin: 20px auto;
+      padding: 15px 30px;
+      font-size: 20px;
+      background: linear-gradient(135deg, #ff6699, #ff33cc);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,0,150,0.6);
+      transition: 0.3s;
+    }
+
+    .candle-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* 💝 Special Button (hidden at start) */
+    .special-btn {
+      display: none;
+      margin: 40px auto;
+      padding: 15px 40px;
+      font-size: 22px;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #ff0099, #6600cc);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 20px rgba(255, 0, 153, 0.6);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    .special-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(255, 0, 200, 0.9);
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 15px #ff33cc, 0 0 25px #ff66ff; }
+      to { box-shadow: 0 0 30px #cc00ff, 0 0 50px #ff00ff; }
+    }
+
+    /* 🎈 Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      width: 40px;
+      height: 55px;
+      border-radius: 50%;
+      opacity: 0.9;
+      animation: floatUp 7s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* 🎊 Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: fall 6s linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎉 Title -->
+  <h1 class="birthday-title">🎉 Happy Birthday Kasturi 🎂</h1>
+
+  <!-- 🎂 Cake -->
+  <div class="cake"></div>
+
+  <!-- 🕯️ Candle Button -->
+  <button class="candle-btn" onclick="celebrate()">Blow the Candles 🎂</button>
+
+  <!-- 💝 Hidden Button -->
+ <button class="special-btn" onclick="openSurprise()">💝 see right dwn cornar 💝</button>
+  <!-- 🎈 JS Script -->
+  <script>
+    function celebrate() {
+      const balloonColors = [
+        'linear-gradient(135deg, #e60073, #99004d)',
+        'linear-gradient(135deg, #002b99, #000066)',
+        'linear-gradient(135deg, #004d1a, #001a0d)',
+        'linear-gradient(135deg, #cc7a00, #994d00)',
+        'linear-gradient(135deg, #6600cc, #330066)',
+        'linear-gradient(135deg, #b30000, #660000)',
+        'linear-gradient(135deg, #00997a, #004d3d)'
+      ];
+
+      const confettiColors = ['#99004d','#0033cc','#ffcc00','#006622','#cc3300','#660099'];
+
+      // 🎈 Balloons
+      setInterval(() => {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        balloon.style.animationDuration = (6 + Math.random() * 3) + 's';
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 9000);
+      }, 200);
+
+      // 🎊 Confetti
+      setInterval(() => {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 7000);
+      }, 120);
+
+      // 💝 Show special button
+      document.querySelector('.special-btn').style.display = 'block';
+
+      // 🕯️ Disable blow button
+      document.querySelector('.candle-btn').disabled = true;
+      document.querySelector('.candle-btn').innerText = "🎉 Party Mode On!";
+    }
+  </script>
+<!-- 🔹 Corner Button -->
+<button class="corner-btn" onclick="openSuprise()">2713</button>
+
+<!-- 🔹 Script Function -->
+<script>
+  function openSuprise() {
+    window.location.href = "suprice.html"; // suprice folder वाला page खुलेगा
+  }
+</script>
+
+<!-- 🔹 Button Styling -->
+</style>
+<!-- 🎯 Hidden Button (शुरू में छिपा रहेगा) -->
+<button id="secretBtn" class="corner-btn" onclick="openSuprise.html()">2713</button>
+
+<script>
+  // 🎁 Surprise Page खोलने का function
+  function openSuprise() {
+    window.location.href = "suprice.html";
+  }
+
+  // 🎂 Candle Blow के बाद बटन दिखाने वाला function
+  function blowCandle() {
+    const btn = document.getElementById("secretBtn");
+    btn.style.display = "block";       // बटन दिखाओ
+    btn.style.opacity = 0;
+    setTimeout(() => {
+      btn.style.transition = "opacity 1s ease-in-out";
+      btn.style.opacity = 1;
+    }, 100);
+  }
+
+  // 🚫 बटन को शुरू में छिपाओ
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("secretBtn").style.display = "none";
+  });
+</script>
+
+<style>
+  .corner-btn {
+    position: fixed;
+    bottom: 25px;       /* नीचे दाईं ओर */
+    right: 25px;
+    background-color: #ff0066;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 102, 0.7);
+    transition: 0.3s ease;
+    z-index: 9999;
+  }
+
+  .corner-btn:hover {
+    background-color: #ff3385;
+    transform: scale(1.1);
+  }
+</style>
+</body>
+</html>

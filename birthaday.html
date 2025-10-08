@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday kasturi 🎉</title>
+  <style>
+    body {
+      background: url('12.jpeg') no-repeat center center/cover;
+      text-align: center;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 100px;
+      color: #ffcc00;
+      text-shadow: 2px 2px 10px black;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 1.3em;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      background-color: #ff69b4;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 25px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: blue;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: #ccc;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="bgm" src="tume jo dekha.mpeg" loop></audio>
+
+  <h1>🎉 Happy Birthday kasturi 🎂</h1>
+  <p>Wishing you a day filled with love, laughter, and endless happiness.<br>
+  You deserve all the best in life today and always 💖</p>
+
+  <a href="cake.html" class="btn">Let's cut the Cake 🎂</a>
+
+  <footer>Made with 💖 by Your Friend</footer>
+
+  <script>
+    // Start music on any click
+    window.addEventListener('click', () => {
+      const music = document.getElementById('bgm');
+      if (music.paused) {
+        music.play().catch(err => console.log("Error playing music:", err));
+      }
+    }, { once: true }); // runs only on first click
+  </script>
+
+</body>
+</html>
